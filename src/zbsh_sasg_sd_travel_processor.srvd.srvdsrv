@@ -1,0 +1,15 @@
+@EndUserText.label: 'Service Definition for travel processor'
+define service ZBSH_SASG_SD_TRAVEL_PROCESSOR {
+  expose ZBSH_SAS_TRAVEL_PROCESSOR    as Travel;
+  expose ZBSH_SAS_BOOKING_PROCESSOR   as Booking;
+  expose ZBSH_SAS_BOOKSUPPL_PROCESSOR as BookingSuppl;
+  expose /DMO/I_Travel_Status_VH      as TravelStatus;
+  expose I_Currency                   as Currency;
+  expose /DMO/I_Customer              as Customer;
+  expose /DMO/I_Agency                as Agency;
+  expose /DMO/I_Booking_Status_VH     as BookingStatus;
+  expose /DMO/I_Connection            as Connection;
+  expose /DMO/I_Carrier               as Carrier;
+  expose /DMO/I_SupplementText        as SupplementText;
+  expose /DMO/I_Supplement            as Supplement;
+}

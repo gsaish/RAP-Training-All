@@ -1,0 +1,25 @@
+@AccessControl.authorizationCheck: #NOT_REQUIRED
+@EndUserText.label: 'Booking processor projection layer'
+@Metadata.ignorePropagatedAnnotations: false
+@Metadata.allowExtensions: true
+define view entity ZBSH_SAS_BOOKING_PROCESSOR as projection on ZBSH_SASG_BOOKING
+{
+    key TravelId,
+    key BookingId,
+    BookingDate,
+    CustomerId,
+    CarrierId,
+    ConnectionId,
+    FlightDate,
+    FlightPrice,
+    CurrencyCode,
+    BookingStatus,
+    LastChangedAt,
+    /* Associations */
+    _BookingStatus,
+    _BookingSupplement : redirected to composition child ZBSH_SAS_BOOKSUPPL_PROCESSOR,
+    _Carrier,
+    _Connections,
+    _Customer,
+    _Travel : redirected to parent ZBSH_SAS_TRAVEL_PROCESSOR
+}

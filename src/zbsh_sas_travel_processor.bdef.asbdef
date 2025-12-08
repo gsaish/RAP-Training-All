@@ -1,0 +1,36 @@
+projection implementation in class zbp_bsh_sas_travel_processor unique;
+strict ( 2 );
+use draft;
+define behavior for ZBSH_SAS_TRAVEL_PROCESSOR alias Travel
+implementation in class zcl_bsh_sasg_trav_proc unique
+{
+  use create (augment, precheck );
+  use update ( precheck );
+  use delete;
+  use action copyTravel;
+
+  use action Prepare;
+  use action Activate;
+  use action Edit;
+  use action Resume;
+  use action Discard;
+  use association _Booking { create; with draft; }
+}
+
+define behavior for ZBSH_SAS_BOOKING_PROCESSOR //alias <alias_name>
+{
+  use update;
+  use delete;
+
+  use association _Travel;
+  use association _BookingSupplement { create; with draft; }
+}
+
+define behavior for ZBSH_SAS_BOOKSUPPL_PROCESSOR //alias <alias_name>
+{
+  use update;
+  use delete;
+
+  use association _Travel;
+  use association _Booking;
+}

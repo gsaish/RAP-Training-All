@@ -1,0 +1,14 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Scalar function reference",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "scalarFunctionName": "ZBSH_SASG_SF",
+  "engine": "sqlEngine",
+  "sqlProperties": {
+    "amdpReference": "ZCL_BSH_SASG_AMDP=>EXECUTE",
+    "autoExposedInSqlServices": false
+  }
+}

@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition'
+define service ZBSH_SASG_SD {
+  expose ZBSH_SASG_ASSOCIATION as SalesOrder;
+}
